@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Letter for Firda 💌</title>
+    
+    <style>
+        mark {
+    background-color: #ffc1e3; /* Warna pink stabilo lembut */
+    color: black;
+    padding: 0 4px;
+    border-radius: 4px;
+}
+        :root {
+            --bg-blue: #e3f2fd;
+            --bg-pink: #fce4ec;
+            --line-color: #d1d9e6;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-blue) 0%, var(--bg-pink) 100%);
+            /* Menggunakan Times New Roman untuk seluruh halaman */
+            font-family: "Times New Roman", Times, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- ORNAMEN YANG LEBIH RAMAI --- */
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 5s infinite ease-in-out;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-30px) rotate(20deg); opacity: 1; }
+        }
+
+        /* --- NOTES / BUKU --- */
+        .notebook {
+            position: relative;
+            width: 85%;
+            max-width: 550px;
+            background: #fff;
+            padding: 60px 40px 40px 60px; /* Padding kiri lebih besar (60px) agar tidak tabrak garis */
+            margin: 50px 0;
+            border-radius: 2px;
+            box-shadow: 5px 15px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+            /* Efek Kertas Bergaris */
+            background-image: linear-gradient(var(--line-color) 1px, transparent 1px);
+            background-size: 100% 30px;
+            line-height: 30px;
+        }
+
+        /* Garis Margin Merah Buku */
+        .notebook::before {
+            content: '';
+            position: absolute;
+            left: 50px; /* Posisi garis merah */
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background-color: rgba(255, 0, 0, 0.2);
+        }
+
+        .letter-header {
+            font-size: 12pt;
+            color: black;
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .letter-content {
+            font-size: 12pt;
+            color: black;
+            text-align: justify;
+            white-space: pre-wrap;
+        }
+
+        /* Pita di Atas Notes */
+        .ribbon-top {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 45px;
+            z-index: 12;
+        }
+
+        /* Tombol Back */
+        .btn-back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        /* Audio Player */
+        .music-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255,255,255,0.8);
+            padding: 5px 10px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <a href="menu.html" class="btn-back">⬅️ Back</a>
+
+    <!-- Pita Utama -->
+    <div class="ribbon-top">🎀</div>
+
+    <!-- Notebook Content -->
+    <div class="notebook">
+        <!-- Header sesuai request -->
+        <div class="letter-header">
+           <mark> Dear Firda, this is a message i want to share with you when we finally graduate.</mark>
+        </div>
+        <div class="letter-content">
+Firdaaa aku disini sepertinya tidak banyak menulis huum, soalnya zuzur ini aku buat hari ini jam 03.05 hahahah sumpahh….
+Pokoknya ya fir aku ucapin banyak terima kasihhhhh, makasih bgt kita bisa temanan dari jaman SD sampe sekaranggg, DAN HARUS SAMPE AKHIR HAYATT, biarkan maut yg memisahkan kitaa
+Aku bener-bener bersyukur bangettt bisa ketemu orang kaya kamuu..
+Makasih bgt udh mau dengerin yapping, curhat, dan nemenin aku di masa-masa down ku…it means lot for me
+Firda sehat sehat plis, biar kita bisa main terusss, jangan kebanyan ovt yaaa, kalau ada apa-apa cerita ke akuuu
+Apapun Langkah mu setelah lulus aku bakal selalu dukung kamuuuuu, dimanapun dan kapanpun itu.
+Aku berdoa juga, semoga setiap perjalanan hidup kamu selalu dipermudah yaa, selalu ada hal baik disekelilingmu
+Mungkin itu aja, sisanya doa yang baik buat kamu, sukses dunia dan akhirat
+Love u
+        </div>
+    </div>
+
+    <!-- Player Musik -->
+    <div class="music-container">
+        <span style="font-size: 11px;">🎵 Yang Patah Tumbuh...</span>
+        <audio id="myAudio" loop autoplay>
+    <source src="Yang patah tumbuh.mp3" type="audio/mpeg">
+</audio>
+    </div>
+
+    <script>
+        // Script untuk membuat ornamen acak yang sangat banyak
+        function createDecorations() {
+            const emojis = ['✨', '⭐', '💖', '🌸', '🌺', '🎀', '🌟', '🍀', '💕'];
+            const count = 40; // Jumlah ornamen
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-element';
+                el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // Posisi random
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.top = Math.random() * 100 + 'vh';
+                
+                // Ukuran random
+                el.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                
+                // Durasi animasi random agar tidak barengan
+                el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                el.style.animationDelay = (Math.random() * 5) + 's';
+                
+                document.body.appendChild(el);
+            }
+        }
+        createDecorations();
+    </script>
+</body>
+</html>
